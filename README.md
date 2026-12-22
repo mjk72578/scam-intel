@@ -77,7 +77,7 @@ synthetic and defanged; no live phishing infrastructure is touched.
 
 - **Teardown:** [I tracked 66 phishing lures and filed on seven legs each](https://mjk72578.github.io/teardown.html) — the seven-leg workflow, the honest scoreboard, and what actually kills a lure.
 - **Kill board:** [Scam Kill Board — Public Edition](https://mjk72578.github.io/kill-board.html) — counts, campaign families, and confirmed dead/suspended domains, defanged.
-- **Packaged skill:** [ScamIntel on Agensi](https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage) — the current packaged version for solo consultants and small MSPs.
+- **Packaged skill:** [ScamIntel on Agensi](https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage) — version 3.1.3, the current packaged flagship for solo consultants and small MSPs.
 
 Built by Miles Kimmons. Defensive use only. Drafts only — a human reviews and files every report; no removal is guaranteed.
 
