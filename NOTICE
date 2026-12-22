@@ -1,0 +1,11 @@
+ScamIntel — Source-Available Notice
+
+Copyright (c) Miles Kimmons. All rights reserved except as below.
+
+ScamIntel is source-available, not open source.
+
+You may download, run, and evaluate this code for defensive security work — triaging suspicious mail, preserving evidence, and preparing abuse reports — inside your own organization or practice, at no charge.
+
+You may not redistribute it, sell it, offer it as a hosted service, or use it to build a competing commercial product without written permission. Commercial licensing and the full end-to-end pipeline (seven-leg filing packet + client reporting) are available from the author: mjk72578@gmail.com.
+
+Defensive use only. No warranty. Nothing here guarantees any provider will act on a report.
