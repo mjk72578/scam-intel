@@ -80,3 +80,13 @@ synthetic and defanged; no live phishing infrastructure is touched.
 - **Packaged skill:** [ScamIntel on Agensi](https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage) — the current packaged version for solo consultants and small MSPs.
 
 Built by Miles Kimmons. Defensive use only. Drafts only — a human reviews and files every report; no removal is guaranteed.
+
+## License / terms of use
+
+ScamIntel is **source-available, not open source**. Copyright © Miles Kimmons.
+
+You may download, run, and evaluate this code for defensive security work — triaging suspicious mail, preserving evidence, and preparing abuse reports — inside your own organization or practice, at no charge.
+
+You may not redistribute it, sell it, offer it as a hosted service, or use it to build a competing commercial product without written permission. Commercial licensing and the full end-to-end pipeline (seven-leg filing packet + client reporting) are available from the author: mjk72578@gmail.com.
+
+Defensive use only. No warranty. Nothing here guarantees any provider will act on a report. See [NOTICE](NOTICE).
