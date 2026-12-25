@@ -1,92 +1,75 @@
-# ScamIntel — email-phish-takedown 2.4.0
+# ScamIntel
 
-Defensive email-phishing intelligence and evidence collector.
+**Current version: 3.1.3**
 
-Evidence-handling tool first, IOC analyzer second. Built for one job:
-take a phishing message in, preserve it like evidence, analyze a copy,
-and produce a case directory a registrar, host, or investigator can act
-on — with a chain of custody that survives scrutiny.
+One suspicious email in. One complete incident package out.
 
-## What it does
+ScamIntel is an offline-by-default phishing-email triage tool by
+Miles Kimmons (Tennessee). It preserves a suspicious message as hashed,
+tamper-evident evidence, drafts the abuse reports for all seven filing
+legs (registrar, host/CDN, Google Safe Browsing, APWG, FTC ReportFraud,
+IC3, and 7726 for SMS lures), and writes the plain-English summary you
+hand to the client.
 
-**Phase A — Acquisition (immutable)**
-- Pulls raw Gmail API response bytes; the SHA-256 of the raw bytes is
-  the primary evidence hash. The raw message is never re-serialized
-  for hashing; analysis parses a copy.
-- Write-once artifacts: a collision raises instead of overwriting.
-- Crash-safe writes: temp file + fsync + atomic rename.
+**Drafts only.** ScamIntel never sends, submits, or files anything, and
+it does not scan your inbox. You export one message as `.eml`, run it
+locally, review every draft, and file through each desk's own channel.
+No removal outcome is guaranteed — registrars and hosts decide for
+themselves. Staged is not filed; submitted is not removed.
 
-**Phase B — Analysis (derived, never mutates evidence)**
-- IOC extraction, static HTML/JS redirect analysis, URL scoring,
-  header/authentication analysis, attachment hashing.
-- Optional validated network collection (`--network`, OFF by default):
-  manual redirect tracing, per-hop SSRF validation, TLS inspection,
-  DNS.
-- **Device-code phishing check (new in this release):** a static,
-  heuristic check for the OAuth device authorization grant abuse
-  pattern — an attacker-supplied code plus a device-login endpoint
-  plus entry instructions. Scores are labeled heuristic, and the flag
-  names the *pattern* only. It never attributes a message to a
-  specific kit, actor, or campaign, because the pattern alone cannot
-  prove that.
-- Abuse-report drafts for registrars/hosts, defanged, human review
-  required. Nothing is submitted anywhere automatically.
+## Editions
 
-**Integrity**
-- `manifest.json`: tamper-evident artifact manifest with full lineage
-  per artifact; its hash is anchored in `case.json`.
-- `audit.json`: chain-of-custody event trail, written even on failure.
-- Standalone verification: `verify --case-dir <dir>` reports
-  PASS / MISMATCH / MISSING / UNEXPECTED.
+- **Windows GUI** — drag-and-drop `.eml`, plain-language verdict,
+  filing packet and client summary. **Free installer; a paid license
+  unlocks the full pipeline.** Microsoft Store (personal publisher:
+  Miles Kimmons) — link added at launch. Signed installer releases
+  will be mirrored here with `SHA256SUMS.txt` for hash verification.
+- **CLI (Flagship 3.1.3)** — for professionals: Python 3.8+, standard
+  library only, zero dependencies, `run` / `verify` pipeline with
+  hash-chained evidence manifest. Sold on Agensi; not open source.
 
-## Usage
+This repository is the public front door — documentation, changelog,
+SBOM, privacy/security policy, a fictional example, and signed release
+hashes. The paid product source is not published here.
 
-```text
-# Build a case from a Gmail message
-email-phish-takedown-2.4.0.py collect --message-id <id> --slug <case-slug>
+## Verify your download
 
-# Verify a case directory
-email-phish-takedown-2.4.0.py verify --case-dir <case-dir>
+Every installer release on this repo ships `SHA256SUMS.txt`. Check
+before running:
+
+```powershell
+Get-FileHash .\ScamIntel-Setup-<version>.exe -Algorithm SHA256
 ```
 
-Network collection is opt-in (`--network`) and off by default.
-Private/non-public destinations are blocked by default. No credential
-submission, no JavaScript execution, no browser automation.
+Compare against the release's SHA256SUMS.txt. If it doesn't match,
+don't run it — report it.
 
-## 2.4.0 validation
+## Honest scope
 
-- The device-code check was validated two ways: a 44-check proof
-  suite (fires on device-code lures, silent on ordinary phish, silent
-  on solicited brand-sent sign-in codes, gate blocks a lone legitimate
-  device-login link), and an adversarial bench of 72 synthetic,
-  defanged fixtures across four mutation rounds (see
-  `docs/VALIDATION-REPORT-device-code.md`).
-- Evidence-integrity behavior is unchanged from the 2.4.0 hardening
-  pass: verify output on existing 2.4.0 case directories is
-  byte-identical under this build.
+- Offline by default; network collection is opt-in and labeled.
+- Authentication results (SPF/DKIM/DMARC) are read from the supplied
+  headers, not re-verified, and labeled as such.
+- Heuristics are sorting aids, not verdicts. A human makes the call.
+- Attachments are hashed, never executed. Handle live samples isolated.
+- Impact is stated as unconfirmed until the client confirms it.
 
-## Related
+## Docs
 
-- [phish-kit-fingerprints](https://github.com/mjk72578/phish-kit-fingerprints) — fingerprints and tooling from phishing-kit takedown analysis
-- [qr-kit-fingerprint](https://github.com/mjk72578/qr-kit-fingerprint) — QR-code phishing kit fingerprinting
+- [CHANGELOG.md](CHANGELOG.md) — version history to 3.1.3
+- [SBOM.md](SBOM.md) — zero third-party dependencies
+- [PRIVACY.md](PRIVACY.md) — offline-by-default, no collection
+- [SECURITY.md](SECURITY.md) — vulnerability reporting
+- [examples/](examples/) — fictional Northbridge sample `.eml`
+- [archive/legacy-2.4.0/](archive/legacy-2.4.0/) — superseded 2.4.0
+  source, kept for history; not the current product
 
-Defensive research only. Lures referenced in validation material are
-synthetic and defanged; no live phishing infrastructure is touched.
+## Support / security
 
-## The work behind it
+Bug reports: GitHub Issues on this repo. **Never attach real phishing
+evidence, client data, or credentials to an issue** — use the fictional
+example. Security reports: mjk72578@gmail.com.
 
-- **Teardown:** [I tracked 66 phishing lures and filed on seven legs each](https://mjk72578.github.io/teardown.html) — the seven-leg workflow, the honest scoreboard, and what actually kills a lure.
-- **Kill board:** [Scam Kill Board — Public Edition](https://mjk72578.github.io/kill-board.html) — counts, campaign families, and confirmed dead/suspended domains, defanged.
-- **Packaged skill:** [ScamIntel on Agensi](https://www.agensi.io/skills/scamintel-defensive-email-phishing-triage) — version 3.1.3, the current packaged flagship for solo consultants and small MSPs.
+## License
 
-Built by Miles Kimmons. Defensive use only. Drafts only — a human reviews and files every report; no removal is guaranteed.
-
-## License / terms of use
-
-ScamIntel is **source-available, not open source**. Copyright © Miles Kimmons.
-
-You may download, run, and evaluate this code for defensive security work — triaging suspicious mail, preserving evidence, and preparing abuse reports — inside your own organization or practice, at no charge.
-
-You may not redistribute it, sell it, offer it as a hosted service, or use it to build a competing commercial product without written permission. Commercial licensing and the full end-to-end pipeline (seven-leg filing packet + client reporting) are available from the author: mjk72578@gmail.com.
-
-Defensive use only. No warranty. Nothing here guarantees any provider will act on a report. See [NOTICE](NOTICE).
+Proprietary single-user commercial license. Not open source.
+Copyright (c) 2026 Miles Kimmons.
