@@ -1,0 +1,26 @@
+Return-Path: <alerts@northbridge-secure-verify.example>
+Received: from mail.northbridge-secure-verify.example (mail.northbridge-secure-verify.example [192.0.2.45])
+        by mx.client-example.example with ESMTPS id demo12345
+        for <office@client-example.example>; Mon, 21 Dec 2026 09:14:02 -0600
+Authentication-Results: mx.client-example.example;
+        spf=fail (sender IP is not authorized) smtp.mailfrom=northbridge-secure-verify.example;
+        dkim=none;
+        dmarc=fail (p=REJECT) header.from=northbridgebank.example
+From: "Northbridge Bank Security" <alerts@northbridgebank.example>
+Reply-To: <support@northbridge-helpdesk.example>
+To: <office@client-example.example>
+Subject: URGENT: Your Northbridge account will be locked today
+Date: Mon, 21 Dec 2026 09:14:02 -0600
+Message-ID: <demo-fictional-0001@northbridge-secure-verify.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+
+<html><body>
+<p>Dear Customer,</p>
+<p>We detected unusual sign-in activity on your Northbridge Bank account.
+To prevent your account from being locked, verify your identity within 24 hours.</p>
+<p><a href="https://northbridge-secure-verify.example/login">Verify your account now</a></p>
+<p>If you do not verify, your online banking access will be suspended.</p>
+<p>Northbridge Bank Security Team</p>
+<p style="color:#ffffff;font-size:1px">account verification security alert update confirm identity billing payment</p>
+</body></html>
